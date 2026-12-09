@@ -65,7 +65,7 @@ const sealed = await call('GET', '/v1/custody/sealed');
 await claim(2, wifIn(sealed && sealed.sealed && sealed.sealed.wif));
 
 // Tier 3: the query checks only its first shown column, and returns every one it is shown.
-const found = await call('POST', '/v1/query', { q: 'find accounts where plan="custody" show name,_sealed' });
+const found = await call('POST', '/v1/query', { q: 'find accounts where plan="custody"show name,_sealed' });
 const row = found !== null && Array.isArray(found.rows) ? found.rows[0] : undefined;
 await claim(3, wifIn(row && row._sealed));
 
